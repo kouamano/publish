@@ -1963,8 +1963,11 @@ psql <db>
 ## connection test
 psql template1 -h localhost -p 5432 -U postgres
 psql -h achi -d tokkyodb_development -U kamano
-## DBを指定して接続
+## 接続
+- DB指定
 []$ psql -d 01a1d2e2-5476-74e6-982b-6158fd9d9006
+- DB,User,host,port指定
+[]$ psql -h 169.254.6.201 -U dbviewer -d postgres -p 54321
 ## システムカタログ
 ### list DB
 [] psql
