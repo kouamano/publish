@@ -2430,8 +2430,8 @@ llama-server -hf unsloth/Qwen3.6-35B-A3B-GGUF:Q4_K_M --host 0.0.0.0
 - githubのインストラクション: https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md
 - nvidiaのインストラクション: https://build.nvidia.com/spark/llama-cpp/instructions
 ターゲットがllama-serverになっている。
-が、ターゲットを指定せずにやってみる。(v1.1.0) -> ビルド中
-ビルド時間: ???
+が、ターゲットを指定せずにやってみる。(v1.1.0) -> 問題なさそう。
+ビルド時間: 30~40minほど。
 
 #==========#
 # その他資料
