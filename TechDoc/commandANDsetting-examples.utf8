@@ -2427,7 +2427,8 @@ llama-server -cl
 llama-server -hf unsloth/Qwen3.6-35B-A3B-GGUF:Q4_K_M
 llama-server -hf unsloth/Qwen3.6-35B-A3B-GGUF:Q4_K_M --host 0.0.0.0
 ### DGX-sparkでのビルド
-nvidiaのインストラクション: https://build.nvidia.com/spark/llama-cpp/instructions
+- githubのインストラクション: https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md
+- nvidiaのインストラクション: https://build.nvidia.com/spark/llama-cpp/instructions
 ターゲットがllama-serverのみになっている。
 が、ターゲットを指定せずにやってみる。 -> 問題なさそう。
 
