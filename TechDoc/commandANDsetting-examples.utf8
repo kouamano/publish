@@ -1942,13 +1942,16 @@ sudo foreman export systemd -a tokkyodb -u kamano /etc/systemd/system/
 インストール後にセットアップ（initdb）する必要あり。
 postgresql-setup --initdb
 ## バックスラッシュコマンド
-- テーブル一覧
+### DB一覧
+\l
+### テーブル一覧
 \dt
 ### スクリプト実行
 psql <db>
 \i <sqlファイル>
 ### 出力先をファイルに
 \o /home/kamano/psql.out
+
 ## postgres初期化(1)
 []# su - postgres
 []#initdb
@@ -1959,7 +1962,8 @@ psql <db>
 /BANK/pgsql/8.1/postgresql.conf
 []$ pg_ctl start -D /BANK/pgsql/8.1
 []$ createdb -p 6543 test
-[]$ psql test	#接続
+[]$ psql test	
+
 ## 接続
 - DB指定
 []$ psql -d 01a1d2e2-5476-74e6-982b-6158fd9d9006
@@ -1967,26 +1971,35 @@ psql <db>
 - DB,User,host,port指定
 []$ psql -h 169.254.6.201 -U dbviewer -d postgres -p 54321
 []$ psql template1 -h localhost -p 5432 -U postgres
+
 ## システムカタログ
 ### list DB
 [] psql
 =# select * from pg_database;
  OR
 [] psql -l
-## create table
+
+## create
+### create table
 CREATE TABLE organization (id int, top_level_organization_name text, organization_name text);
+
+## select
 ### カラム名
 select * from pg_attribute;
 ### 特定のテーブルのカラム名
 select * from pg_attribute where attrelid = 'manifestations'::regclass;
 ### テーブル名
 select * from pg_class;
+
 ## タプルデリート
 delete  from patent_patents;
+
 ## テーブルオーナーの書き換え:
 term_region=# ALTER TABLE public.organizationname_region OWNER TO kamano;
+
 ## macddr型のマッチ
 select mac_address from arp_regist_mac where(mac_address > '00:40:66:00:00:00'::macaddr);
+
 ## カラムを文字列として結合(AとBをansとして結合、ans, Cを表示)
 SELECT A || '-' || B ans , C from table;
 SELECT name_code || '+' || brc_no from accession;
