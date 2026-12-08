@@ -1946,6 +1946,8 @@ postgresql-setup --initdb
 \l
 ### テーブル一覧
 \dt
+### テーブル構造
+\d <テーブル名>
 ### スクリプト実行
 psql <db>
 \i <sqlファイル>
