@@ -1985,6 +1985,9 @@ psql <db>
 ### create table
 CREATE TABLE organization (id int, top_level_organization_name text, organization_name text);
 
+## INSERT
+INSERT INTO gisfederation (database_name, table_name, annotation_key, annotation_val) VALUES ('01a1d2e2-5476-74e6-982b-6158fd9d9006','01a23ae1-6564-75e4-9be8-a4c04caed95e','["提供元"]','"本村浩之"');
+
 ## select
 ### カラム名
 select * from pg_attribute;
@@ -2444,6 +2447,8 @@ llama-server -hf unsloth/Qwen3.6-35B-A3B-GGUF:Q4_K_M --host 0.0.0.0
 ### DGX-sparkでのビルド
 - githubのインストラクション: https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md
 - nvidiaのインストラクション: https://build.nvidia.com/spark/llama-cpp/instructions
+  - cmake -B build -DGGML_NATIVE=ON -DGGML_CUDA=ON -DGGML_CURL=ON -DGGML_RPC=ON -DCMAKE_CUDA_ARCHITECTURES=121a-real
+  - cmake --build build --config Release
 ターゲットがllama-serverになっている。
 が、ターゲットを指定せずにやってみる。(v1.1.0) -> 問題なさそう。
 ビルド時間: 30~40minほど。
