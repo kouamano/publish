@@ -1996,6 +1996,9 @@ select * from pg_attribute where attrelid = 'manifestations'::regclass;
 ### テーブル名
 select * from pg_class;
 
+### サブクエリ
+select * from "01a23ae1-6564-75e4-9be8-a4c04caed95e" where tuple_id in (select tuple_id from "01a23ae1-6564-75e4-9be8-a4c04caed95e" where "item_val"::text ILIKE '%Gerres akazakii%');
+
 ## タプルデリート
 delete  from patent_patents;
 
