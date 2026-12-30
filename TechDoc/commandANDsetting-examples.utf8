@@ -1982,6 +1982,8 @@ psql <db>
 [] psql -l
 
 ## create
+### create databse
+CREATE DATABASE <DB名> owner <所有者名>;
 ### create table
 CREATE TABLE organization (id int, top_level_organization_name text, organization_name text);
 
